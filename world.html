@@ -24,7 +24,7 @@ html,body{height:100%;margin:0;background:var(--bg);font-family:'Alegreya',Georg
 .wp{position:absolute;width:20px;height:20px;margin:-10px 0 0 -10px;border-radius:50%;background:var(--route);color:#fff;font:700 11px/20px 'Alegreya',Georgia,serif;text-align:center;border:2px solid #fff;box-shadow:0 0 4px #000;transform:scale(var(--inv));pointer-events:none;box-sizing:content-box}
 .ui{position:absolute;background:var(--panel);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45)}
 #tools{left:12px;top:calc(54px + env(safe-area-inset-top,0px));display:flex;gap:6px;padding:6px}
-#layers{right:12px;top:calc(54px + env(safe-area-inset-top,0px));padding:10px 14px;font-size:14px;z-index:10}
+#layers{left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));padding:10px 14px;font-size:14px;z-index:10}
 #layers h3{margin:0 0 6px;font-size:15px;color:var(--accent)}
 .lrow{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:5px 0;cursor:pointer}
 .lrow span{white-space:nowrap}
@@ -132,7 +132,7 @@ var PLACES=[
 ];
 var LINKS={"Amox":[["City of Amox map →","amox.html"],["Amox Markets →","markets.html?city=Amox"]],"Everlight":[["City of Everlight map →","everlight.html"]],"Plinth":[["City of Plinth map →","plinth.html"],["Plinth shops →","markets.html?city=Plinth"]]};   // place name → [[button text, page], …]; pages are relative to this file
 var REGION_URL="regional.html";   // page opened by clicking the outlined region
-var REGION={x0:1061,y0:449,x1:1853,y1:1043};           // bounds of the regional map on this map (2212×1659 grid)
+var REGION={x0:970,y0:410,x1:1867,y1:1110};           // bounds of the regional map on this map (2212×1659 grid)
 // ---- Map engine ---------------------------------------------------------
 var $=function(i){return document.getElementById(i)};
 var BX=2212,BY=1659,img=$("map"),W=4096,H=3072;
