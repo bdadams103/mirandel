@@ -73,7 +73,12 @@ const NPCS=[
 ["Thalanil","Warden","Everlight","Captain of the Wardens of Everlight"],
 ["Merethil","Lord","Everlight","Lord Consort of Everlight"],
 ["Aelindra","Lady","Everlight","Lady of Everlight"],
-["Plon","Fisherman","Goldbury","Slightly insane old man who helped you get to the edge of the Everwoods."]
+["Plon","Fisherman","Goldbury","Slightly insane old man who helped you get to the edge of the Everwoods."],
+["Tessa Brandt","Guard","Plinth","Overwhelmed gate guard in control of Plinth during the Crisis."],
+["Lady Miriel Ashford","Noblewoman","Plinth","Schemeing noblewoman who helped you get into the palace."],
+["Emperor Lucan Marrow","Emperor - DEAD","Plinth","Former Emperor of Plinth"],
+["Lord Alyn Reyne","Nobleman, Veteran","Plinth","Nobleman in Plinth"],
+["Alodan","Servant","Plinth","Palace servant who remembered Valerius' family after having his memory restored."
 ];
 function render(){const q=$('q').value.toLowerCase();
 const list=NPCS.filter(n=>!q||n.join(' ').toLowerCase().includes(q)).sort((a,b)=>a[0].localeCompare(b[0]));
