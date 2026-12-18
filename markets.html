@@ -10,7 +10,7 @@ header{padding:10px 14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center
 h1{font-size:18px;margin:0;color:var(--ac)}h2{margin:0 0 4px;font-size:16px}
 button,select,input,textarea{font:inherit;background:var(--cd);color:var(--fg);border:1px solid var(--bd);border-radius:4px;padding:3px 7px;max-width:100%}
 button{cursor:pointer}button.on{background:var(--ac);color:var(--bg)}
-#tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.magicToggle{display:inline-flex;align-items:center;gap:7px;cursor:pointer;white-space:nowrap}.sw{position:relative;flex:none;width:40px;height:24px;border-radius:999px;background:var(--bd);transition:background .2s;cursor:pointer}.sw::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.45);transition:transform .2s}.sw.on{background:var(--ac)}.sw.on::after{transform:translateX(16px)}.sw:focus-visible{outline:2px solid var(--ac);outline-offset:2px}
+#tabs{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 a.back{font-size:14px;color:var(--fg);background:var(--cd);border:1px solid var(--bd);border-radius:4px;padding:3px 7px;text-decoration:none}a.back:hover{border-color:var(--ac)}
 main{display:flex;flex-wrap:wrap;gap:12px;padding:12px;align-items:flex-start;position:relative;z-index:1}
 #dir{flex:0 1 300px;min-width:240px;max-height:calc(100vh - 90px);overflow-y:auto;position:sticky;top:70px}#pane{flex:1 1 440px;min-width:0}#pane.wide{flex-basis:100%}
@@ -25,8 +25,67 @@ table{width:100%;border-collapse:collapse}th,td{padding:3px 6px;border-bottom:1p
 #topbar a.on{background:var(--ac);color:var(--panel)}
 #topbar .brand{font-weight:700;color:var(--ac);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
+
+/* Mobile and tablet touch pass */
+@media(max-width:900px){
+ #topbar{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #topbar::-webkit-scrollbar{display:none}
+ #topbar a{min-height:40px;display:inline-flex;align-items:center;padding:8px 11px}
+ button,input,select,textarea{font-size:16px}
+}
+
+@media(max-width:900px){
+ body{font-size:16px;line-height:1.55}
+ main{padding-left:12px;padding-right:12px}
+ input,select,button,textarea{min-height:44px}
+ .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+ table{font-size:15px}
+ th,td{padding:8px 6px}
+ td:first-child{white-space:normal}
+ .card{overflow-wrap:anywhere}
+}
+
+@media(max-width:900px){
+ header{padding:8px 10px;gap:8px}
+ header h1{flex:1 1 auto}
+ #tabs{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;padding-bottom:2px}
+ #tabs button,#tabs select,#tabs a{flex:none;min-height:44px;display:inline-flex;align-items:center}
+ main{display:block;padding:10px}
+ #dir{position:static;max-height:none;overflow:visible;margin-bottom:12px}
+ #pane{width:auto}
+ .grid{grid-template-columns:1fr}
+ .shop{padding:12px}
+ .bar button{min-height:44px;padding:8px 11px}
+ #q{min-height:44px}
+ th,td{padding:9px 6px}
+}
+
+/* Phone navigation menu */
+#menuBtn{display:none}
+@media(max-width:700px){
+ #topbar{flex-wrap:wrap;overflow:visible;height:auto;min-height:calc(52px + env(safe-area-inset-top,0px));padding-bottom:6px}
+ #menuBtn{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-width:64px;min-height:40px;padding:8px 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer}
+ #topbar a:not(.brand){display:none}
+ #topbar.open a:not(.brand){display:inline-flex;flex:1 1 42%;justify-content:center;margin-top:4px}
+}
+
+@media(max-width:700px){#topbar.open .brand{margin-right:auto}#topbar.open #menuBtn{order:2}#topbar.open a:not(.brand){order:3}}
+
+/* Full-screen phone menu */
+@media(max-width:700px){
+ #topbar.open{position:fixed;inset:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:40;align-content:flex-start;gap:8px;margin:0;padding:14px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--rule,var(--bd));border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.65)}
+ #topbar.open .brand{min-height:48px;font-size:20px}
+ #topbar.open #menuBtn{min-height:48px;min-width:76px}
+ #topbar.open a:not(.brand){flex:1 1 100%;min-height:58px;margin-top:0;padding:12px 16px;justify-content:flex-start;font-size:19px;border:1px solid var(--rule,var(--bd));border-radius:8px;background:rgba(255,255,255,.025)}
+}
+
+@media(max-width:700px){#topbar.open a.on:not(.brand){background:var(--accent,var(--ac));color:var(--panel);border-color:var(--accent,var(--ac))}}
+
+@media(max-width:700px){
+ #topbar.open a.on:not(.brand),#topbar.open a:not(.brand):active,#topbar.open a:not(.brand):focus-visible{background:#ff9040;color:#211a16;border-color:#ff9040}
+}
 </style></head><body>
-<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button><button data-t=f>Find an item</button><span class=magicToggle id=magicToggleWrap><span>Hide non-magic</span><span id=magicOnly class=sw role=switch aria-checked=false tabindex=0 aria-label="Hide non-magic items"></span></span></nav>
+<header><nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a href="world.html">World Map</a><a class="on" href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav><h1>Markets</h1><nav id=tabs><button data-t=s>Shops</button><button data-t=f>Find an item</button></nav>
 <details><summary>Save / load</summary><textarea id=io rows=4 cols=36 placeholder="DM prices auto-save in this browser. Export to copy them; paste saved data and press Import."></textarea><br><button id=bx>Export</button> <button id=bi>Import</button></details></header>
 <main id=main></main>
 <script>
@@ -36,39 +95,33 @@ const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&
 // ['Name', priceInCp] or ['Name', priceInCp, rarity, 'Source'].
 // Rarity: 1 common, 2 uncommon, 3 rare, 4 very rare. Source defaults to PHB.
 const mkI=(c,l,r)=>l.map(a=>[a[0],c,a[1],a[2]||1,a[3]||r||'PHB']);
-const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Cheese (10 wedges)',100],['Meat (10 chunks)',300],['Ale (gallon)',200],['Wine, common (pitcher)',200],['Wine, fine (bottle)',1000],['Meal, modest',30],['Meal, comfortable',50],['Meal, wealthy',80]]),
-...mkI('lodging',[['Inn, squalid',7],['Inn, poor',10],['Inn, modest',50],['Inn, comfortable',80],['Inn, wealthy',200],['Inn, aristocratic',400],['Stabling (1 day)',50]]),
-...mkI('gear',[['Backpack',200],['Bedroll',100],['Blanket',50],['Rope, hempen (50 ft)',100],['Rope, silk (50 ft)',1000],['Torches (10)',10],['Lantern, hooded',500],['Oil (10 flasks)',100],['Tent, two-person',200],['Waterskin',20],["Healer's kit",500],["Thieves' tools",2500],['Tinderbox',50],['Crowbar',200],['Grappling hook',200],['Manacles',200],["Climber's kit",2500],['Spyglass',100000],['Holy symbol',500],['Component pouch',2500],['Spellbook',5000],['Mess kit',20],['Lock',1000],['Caltrops (20)',100],['Ink (1 oz)',1000],['Paper (5 sheets)',200],['Book',2500],['Perfume (vial)',500],['Clothes, common',50],["Clothes, traveler's",200],['Clothes, fine',1500],['Gem (100 gp value)',10000],['Riding horse',7500],['Warhorse',40000],['Mule',800],['Cart',1500],['Wagon',3500],['Rowboat',5000],['Keelboat',300000],['Sailing ship',1000000],['Warship',2500000]]),
-...mkI('weapon',[['Club',10],['Dagger',200],['Quarterstaff',20],['Spear',100],['Handaxe',500],['Mace',500],['Sling',10],['Shortsword',1000],['Battleaxe',1000],['Whip',200],['Trident',500],['Longsword',1500],['Warhammer',1500],['Rapier',2500],['Scimitar',2500],['Halberd',2000],['Greataxe',3000],['Greatsword',5000],['Shortbow',2500],['Light crossbow',2500],['Longbow',5000],['Heavy crossbow',5000],['Hand crossbow',7500],['Arrows (20)',100],['Bolts (20)',100]]),
-...mkI('armor',[['Padded',500],['Leather',1000],['Studded leather',4500],['Hide',1000],['Chain shirt',5000],['Scale mail',5000],['Breastplate',40000],['Half plate',75000],['Ring mail',3000],['Chain mail',7500],['Splint',20000],['Plate',150000],['Shield',1000]]),
-...mkI('potion',[['Potion of Healing (common)',5000],['Potion of Climbing (common)',5000],['Potion of Greater Healing (uncommon)',15000,3,'DMG'],['Potion of Water Breathing (uncommon)',20000,3,'DMG'],['Potion of Resistance (uncommon)',20000,3,'DMG'],['Potion of Superior Healing (rare)',50000,4,'DMG'],['Potion of Supreme Healing (very rare)',500000,4,'DMG'],['Potion of Invisibility (very rare)',500000,4,'DMG'],['Antitoxin',5000],["Alchemist's fire",5000],['Acid (vial)',2500],['Holy water',2500],['Poison, basic (vial)',10000]]),
+const B=[...mkI('potion',[['Potion of Healing (common)',5000],['Potion of Climbing (common)',5000],['Potion of Greater Healing (uncommon)',10000,3,'DMG'],['Potion of Water Breathing (uncommon)',20000,3,'DMG'],['Potion of Resistance (uncommon)',20000,3,'DMG'],['Potion of Superior Healing (rare)',50000,4,'DMG'],['Potion of Supreme Healing (very rare)',150000,4,'DMG'],['Potion of Invisibility (very rare)',500000,4,'DMG']]),
 ...mkI('magic',[['Moon-Touched Sword (common)',10000,2,'XGtE'],['Staff of Flowers (common)',10000,2,'XGtE'],['Wand of Pyrotechnics (common)',10000,2,'XGtE'],['Cloak of Billowing (common)',10000,2,'XGtE'],['Orb of Direction (common)',10000,2,'XGtE'],['Clothes of Mending (common)',10000,2,'XGtE'],['Tankard of Sobriety (common)',10000,2,'XGtE'],['Enduring Spellbook (common)',10000,2,'XGtE'],['Ear Horn of Hearing (common)',10000,2,'XGtE'],['Bead of Nourishment (common)',10000,2,'XGtE'],
-['Spell Scroll, cantrip-1st (common)',5000,2,'DMG'],['Spell Scroll, 2nd-3rd (uncommon)',30000,3,'DMG'],['Spell Scroll, 4th-5th (rare)',200000,4,'DMG'],['Spell Scroll, 6th-8th (very rare)',2000000,4,'DMG'],
-['Weapon +1 (uncommon)',40000,3,'DMG'],['Bag of Holding (uncommon)',40000,3,'DMG'],['Cloak of Protection (uncommon)',100000,3,'DMG'],['Boots of Elvenkind (uncommon)',40000,3,'DMG'],['Cloak of Elvenkind (uncommon)',40000,3,'DMG'],['Goggles of Night (uncommon)',40000,3,'DMG'],['Rope of Climbing (uncommon)',40000,3,'DMG'],['Wand of Magic Missiles (uncommon)',40000,3,'DMG'],['Wand of Secrets (uncommon)',40000,3,'DMG'],['Immovable Rod (uncommon)',80000,3,'DMG'],['Alchemy Jug (uncommon)',40000,3,'DMG'],['Driftglobe (uncommon)',40000,3,'DMG'],['Pearl of Power (uncommon)',80000,3,'DMG'],['Brooch of Shielding (uncommon)',40000,3,'DMG'],['Lantern of Revealing (uncommon)',40000,3,'DMG'],
-['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',400000,4,'DMG'],
+['Spell Scroll, cantrip (common)',2500,2,'DMG'],['Spell Scroll, 1st (common)',10000,2,'DMG'],['Spell Scroll, 2nd (uncommon)',20000,3,'DMG'],['Spell Scroll, 3rd (uncommon)',50000,3,'DMG'],['Spell Scroll, 4th (rare)',100000,4,'DMG'],['Spell Scroll, 5th (rare)',250000,4,'DMG'],['Spell Scroll, 6th (very rare)',800000,4,'DMG'],['Spell Scroll, 7th (very rare)',1500000,4,'DMG'],['Spell Scroll, 8th (very rare)',2500000,4,'DMG'],
+['Weapon +1 (uncommon)',40000,3,'DMG'],['Bag of Holding (uncommon)',40000,3,'DMG'],['Cloak of Protection (uncommon)',100000,3,'DMG'],['Boots of Elvenkind (uncommon)',80000,3,'DMG'],['Cloak of Elvenkind (uncommon)',80000,3,'DMG'],['Goggles of Night (uncommon)',40000,3,'DMG'],['Rope of Climbing (uncommon)',40000,3,'DMG'],['Wand of Magic Missiles (uncommon)',40000,3,'DMG'],['Wand of Secrets (uncommon)',40000,3,'DMG'],['Immovable Rod (uncommon)',80000,3,'DMG'],['Alchemy Jug (uncommon)',40000,3,'DMG'],['Driftglobe (uncommon)',40000,3,'DMG'],['Pearl of Power (uncommon)',80000,3,'DMG'],['Brooch of Shielding (uncommon)',80000,3,'DMG'],['Lantern of Revealing (uncommon)',40000,3,'DMG'],
+['Armor +1 (rare)',400000,4,'DMG'],['Weapon +2 (rare)',400000,4,'DMG'],['Ring of Protection (rare)',400000,4,'DMG'],['Amulet of Health (rare)',400000,4,'DMG'],['Bracers of Defense (rare)',400000,4,'DMG'],['Cloak of Displacement (rare)',400000,4,'DMG'],['Flame Tongue (rare)',400000,4,'DMG'],['Wand of Fireballs (rare)',600000,4,'DMG'],
 ['Weapon +3 (very rare)',2500000,4,'DMG'],['Armor +2 (very rare)',2500000,4,'DMG'],['Armor +3 (legendary)',10000000,4,'DMG'],['Vorpal Sword (legendary)',10000000,4,'DMG']]), ...mkI('magic',[
 ['Sentinel Shield (uncommon)',100000,3,'DMG'],['Cap of Water Breathing (uncommon)',40000,3,'DMG'],['Boots of Striding and Springing (uncommon)',40000,3,'DMG'],['Mithral Armor (uncommon)',150000,3,'DMG'],['Adamantine Armor (uncommon)',150000,3,'DMG'],['Slippers of Spider Climbing (uncommon)',80000,3,'DMG'],['Stone of Good Luck (uncommon)',100000,3,'DMG'],['Gauntlets of Ogre Power (uncommon)',200000,3,'DMG'],
 ['Sun Blade (rare)',400000,4,'DMG'],['Ring of Free Action (rare)',400000,4,'DMG'],['Broom of Flying (uncommon)',100000,3,'DMG'],['Mizzium Apparatus (uncommon)',100000,3,'GGR'],['Gloves of Thievery (uncommon)',100000,3,'DMG'],['Ring of Spell Storing (rare)',600000,4,'DMG']]),
 ...mkI('potion',[
-['Potion of Heroism (uncommon)',20000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG'],
-['Elixir of Health (rare)',50000,4,'DMG'],['Potion of Invulnerability (rare)',100000,4,'DMG']]),
+['Potion of Heroism (uncommon)',30000,3,'DMG'],['Potion of Growth (uncommon)',20000,3,'DMG'],
+['Elixir of Health (rare)',30000,4,'DMG'],['Potion of Invulnerability (rare)',150000,4,'DMG']]),
 ...mkI('magic',[
-['Shield +1 (rare)',400000,4,'DMG'],['Javelin of Lightning (uncommon)',40000,3,'DMG'],
+['Shield +1 (rare)',400000,4,'DMG'],['Javelin of Lightning (uncommon)',100000,3,'DMG'],
 ['Boots of Speed (rare)',400000,4,'DMG'],['Mantle of Spell Resistance (rare)',600000,4,'DMG'],
-['Gloves of Missile Snaring (uncommon)',40000,3,'DMG'],['Ring of Evasion (rare)',400000,4,'DMG'],
-['Spell-Refueling Ring (rare)',400000,4,'TCE'],['Periapt of Proof against Poison (rare)',400000,4,'DMG'],
-['Gem of Seeing (rare)',400000,4,'DMG'],['Periapt of Wound Closure (uncommon)',40000,3,'DMG'],
-['Ring of Mind Shielding (uncommon)',40000,3,'DMG'],['Necklace of Adaptation (uncommon)',40000,3,'DMG'],
-['All-Purpose Tool +1 (uncommon)',100000,3,'TCE'],['Moon Sickle +1 (uncommon)',100000,3,'TCE'],
-['Wand of Web (uncommon)',40000,3,'DMG'],['Cube of Force (rare)',400000,4,'DMG'],
+['Gloves of Missile Snaring (uncommon)',80000,3,'DMG'],['Ring of Evasion (rare)',400000,4,'DMG'],
+['Spell-Refueling Ring (rare)',250000,4,'TCE'],['Periapt of Proof against Poison (rare)',400000,4,'DMG'],
+['Gem of Seeing (rare)',400000,4,'DMG'],['Periapt of Wound Closure (uncommon)',80000,3,'DMG'],
+['Ring of Mind Shielding (uncommon)',80000,3,'DMG'],['Necklace of Adaptation (uncommon)',40000,3,'DMG'],
+['All-Purpose Tool +1 (uncommon)',80000,3,'TCE'],['Moon Sickle +1 (uncommon)',80000,3,'TCE'],
+['Wand of Web (uncommon)',100000,3,'DMG'],['Cube of Force (rare)',400000,4,'DMG'],
 ['Portable Hole (rare)',400000,4,'DMG'],['Figurine of Wondrous Power, Bronze Griffon (rare)',400000,4,'DMG'],
-['Folding Boat (rare)',400000,4,'DMG'],['Rope of Entanglement (rare)',400000,4,'DMG'],
-['Keoghtom\'s Ointment (uncommon)',40000,3,'DMG'],['Dust of Disappearance (uncommon)',40000,3,'DMG'],
-['Medallion of Thoughts (uncommon)',40000,3,'DMG'],['Helm of Comprehending Languages (uncommon)',40000,3,'DMG']])];
+['Folding Boat (rare)',250000,4,'DMG'],['Rope of Entanglement (rare)',300000,4,'DMG'],
+['Keoghtom\'s Ointment (uncommon)',80000,3,'DMG'],['Dust of Disappearance (uncommon)',100000,3,'DMG'],
+['Medallion of Thoughts (uncommon)',40000,3,'DMG'],['Helm of Comprehending Languages (uncommon)',80000,3,'DMG']])];
 // ---- EDIT HERE: cities and shops -----------------------------------
 // To add a city: copy the Amox block below, change the name, and fill in
-// its shops. The Towns entry is the default-goods list every town shares;
-// keep its shops generic (general store, smithy, inn).
+// its shops. Only shops that stock magic items or magic potions are shown.
 //   econ: this location's economy multiplier. 1 = base prices everywhere.
 //     Examples: 1.2 = 20% more expensive, 0.9 = 10% cheaper.
 // Shops: [name, district, description, [categories], items filter,
@@ -77,11 +130,11 @@ const B=[...mkI('food',[['Ration (10 days)',500],['Bread (10 loaves)',20],['Chee
 // ---- DM PRICING: there is no DM panel in the page. To change prices, use
 // the Save / load box at the top of the page: Export, edit the JSON, Import.
 //   mk: {"Shop name": percent} — a markup on one shop (names must match above).
-//   ev: [{on:true, t:["Amox"], c:["food"], p:-10}] — an event: percent off/on,
+//   ev: [{on:true, t:["Amox"], c:["magic"], p:-10}] — an event: percent off/on,
 //       for the listed cities (t) and categories (c). Set on:false to pause it.
 //   brew: {"Shop name": [{n:"Name", p: price in gp, d: "note"}]} — a custom
 //       special sold at one shop only.
-//   cu: [["Name", "gear", price in cp, rarity, "Source"]] — a custom item, sold
+//   cu: [["Name", "magic", price in cp, rarity, "Source"]] — a custom item, sold
 //       wherever its name matches a shop's filter, like any other item.
 //   inf: percent — inflation applied to everything.
 const CITIES=[
@@ -92,7 +145,7 @@ const CITIES=[
 ['Silverthal Apothecary',"Merchant's Quarter",'Elven herbs, tinctures, draughts',['potion','gear'],'potion|elixir|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|secrets|brooch|keoghtom|dust of disappearance|moon sickle|periapt of wound'],
 ["Adler's Fine Cloth","Merchant's Quarter",'Tailors to half the Hill',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak|boots of speed|mantle|gloves of'],
 ['Geargrind Curios',"Merchant's Quarter",'Gnome clockwork and curios',['gear'],'lock|spyglass|tinder|lantern|thieves|manacles|caltrops|crowbar','immovable|driftglobe|orb of|alchemy|lantern of|bag of|goggles|wand of pyro|wand of magic|mizzium|portable hole|figurine|broom|all-purpose'],
-['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon|^armor|flame|vorpal|sun blade|sentinel|mithral|adamantine|gauntlets|shield \\+1|javelin'],
+['Coppervein Smithy',"Merchant's Quarter",'Dwarven forge: arms and armor',['weapon','armor'],'','^weapon \\+[12]|^armor \\+1|flame|sun blade|sentinel|mithral|adamantine|gauntlets|shield \\+1|javelin'],
 ['Moonbrook Maps and Books',"Merchant's Quarter",'Charts, travel accounts, plays',['gear'],'spellbook|ink|paper|book','scroll|enduring|secrets|medallion|helm of comprehending'],
 ['The Gilded Ledger',"Merchant's Quarter",'Upscale inn for traders',['food','lodging'],'meal|wine|modest|comfort|wealthy|aristo|stabl',''],
 ['The Mermaids Tail','Warehouse District','Dock tavern; Tamsin sells gossip',['food','lodging'],'ale|meal|wine|poor|modest|stabl',''],
@@ -109,19 +162,13 @@ const CITIES=[
 ['Sterling & Vale Imports','Foreign Quarter','Silks, spices, glassware',['gear'],'silk|spyglass|perfume|clothes, fine|ink|gem','cloak|boots of elven|boots of striding|slippers|cap of water|stone of|brooch|bag of'],
 ['Winters & Vale Jewelers',"Patriar's Hill",'Jewelers to the Hill',['gear'],'gem|holy symbol|component','ring of|spell-refueling|amulet|brooch|pearl|bracers|stone of|periapt|gem of seeing|necklace of adaptation'],
 ['The Velvet Gavel',"Patriar's Hill",'Private members club',['food','lodging'],'wine|meal|wealthy|aristo','']]},
-// Towns: the default-goods list every town shares.
-// (flags:''), and nothing rarer than uncommon sells at base price.
-{name:'Towns',econ:1,shops:[
-['General Store','Town Square','Everyday goods for the road',['food','gear','potion'],'ration|bread|cheese|meat|ale|wine|meal|waterskin|bedroll|backpack|rope|torch|tinder|mess|blanket|clothes, common|clothes, traveler|lantern|oil|potion of healing|antitoxin',''],
-['Town Smithy','Town Square','Basic arms and armor',['weapon','armor'],'club|dagger|quarterstaff|spear|handaxe|mace|sling|shortsword|longsword|shield|padded|leather|chain shirt|arrows|bolts',''],
-['Town Inn','Town Square','A bed and a hot meal',['food','lodging'],'ale|meal|wine|poor|modest|stabl','']]},
 {name:'Plinth',econ:1,shops:[
 ['The Copper Kettle','The Commons','Tavern run by Bess, a middle-aged woman',['food','lodging'],'ale|meal|poor|modest|stabl',''],
 ['The Stout Oak','The Commons','Cheap tavern run by Thatch, a former sailor',['food','lodging'],'ale|meal|poor',''],
 ['Hearthside Bakery','The Commons','Halfling baker Brin sells dense rye loaves, cheese, and meals',['food'],'bread|cheese|meal|ration',''],
 ['Commons General Store','The Commons','Olivar sells everyday goods for the road and the home',['food','gear','potion'],'ration|bread|cheese|meat|ale|waterskin|bedroll|backpack|rope|torch|tinder|mess|blanket|clothes, common|lantern|oil|potion of healing|antitoxin',''],
 ['The Second Chance','The Commons','Pawnshop run by Silas, a thin man',['gear','weapon','armor'],'dagger|shortsword|club|mace|handaxe|spear|quarterstaff|leather|hide|shield|lock|thieves|crowbar|manacles|spyglass','cloak|boots of elven|bag of|goggles|rope of climbing|slippers|gloves'],
-['Emberforge Smithy','The Merchant Ring','Dwarven smith Durnan runs a forge',['weapon','armor'],'','weapon +|armor +|mithral|adamantine|flame tongue|sentinel|gauntlets|sun blade'],
+['Emberforge Smithy','The Merchant Ring','Dwarven smith Durnan runs a forge',['weapon','armor'],'','weapon \\+[12]|armor \\+1|mithral|adamantine|flame tongue|sentinel|gauntlets|sun blade'],
 ['Silverleaf Apothecary','The Merchant Ring','Elven apothecary run by Alyra',['potion','gear'],'potion|antitoxin|alchemist|acid|holy water|poison|healer|perfume','goggles|pearl|brooch'],
 ['The Needle','The Merchant Ring','Tailor Maren sells clothes, blankets, tents, and bedrolls',['gear'],'clothes|blanket|tent|bedroll','clothes of|cloak'],
 ['The Promenade Market','The Merchant Ring','Open-air market on the promenade, run by a market warden',['food','gear'],'ration|bread|cheese|meat|ale|wine|meal|rope|torch|waterskin|bedroll|backpack|clothes, common|mess',''],
@@ -136,19 +183,30 @@ const CITIES=[
 ['The Deep Cellar','The Noble Ring','Wine merchant Aldric sells fine wines',['food'],'wine|ale',''],
 ['South Quay Shipwrights','The Harbor','Human shipwright Quan builds hulls and boats',['gear'],'boat|ship|rowboat|rope','cap of water|ring of water'],
 ['The Salted Mug','The Harbor','Dockside tavern run by Meg, a sailor turned tavernkeep',['food','lodging'],'ale|meal|poor|wine',''],
-['The Tide Market','The Harbor','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]}]; // end of shops, end of the Towns city, end of CITIES
+['The Tide Market','The Harbor','Fishmonger Finn sells fish, rations, and voyage stores',['food'],'ration|bread|cheese|meat|ale|meal','']]},
+{name:'Freetown',econ:1,shops:[
+["Chaff's Shipwrights",'The Docks','Shipyard run by Chaff and Clem',['gear'],'boat|ship','cap of water|folding boat|ring of water'],
+["Flores' Runepowder",'The Docks','Explosives and curios for ships and adventurers',['potion'],'potion of healing|potion of heroism|potion of growth|potion of invulnerability|elixir','wand of pyro|wand of magic|wand of web|necklace of fireballs|dust of disappearance'],
+["Jethro's Wonders",'The Docks','Magic items and rare curios',['gear'],'','bag of|broom|cloak|ring of|amulet|pearl|stone of|goggles|immovable|driftglobe|orb of|alchemy|lantern of|portable hole|figurine|all-purpose|gem of seeing|periapt'],
+["Tonk's Textiles",'The Docks','Clothing, custom orders, and magic garments',['gear'],'clothes','clothes of|cloak|boots of|mantle|gloves of|slippers'],
+['Hart & Hammer','The Docks','Blacksmith for arms, armor, and ship ironwork',['weapon','armor'],'','weapon \\+[12]|armor \\+1|shield \\+1|sentinel|mithral|adamantine|gauntlets|flame tongue|sun blade|javelin'],
+['Wax & Vellum','The Docks','Scrolls, wands, and spellcasting supplies',['gear'],'','scroll|wand of secrets|medallion|helm of comprehending|mizzium|moon sickle|spell-refueling']]}]; // end of shops, end of CITIES
+// Amox/Freetown inventory audit (Dec 18, 2026): allow is the exact city
+// stock list. add assigns audited items to a Freetown shop when no existing
+// shop filter stocks them. Other cities keep using their shop filters.
+const CITY_STOCK={"Amox":{"allow":["Spell Scroll, cantrip (common)","Potion of Climbing (common)","Potion of Healing (common)","Cloak of Billowing (common)","Potion of Greater Healing (uncommon)","Spell Scroll, 1st (common)","Wand of Pyrotechnics (common)","Potion of Growth (uncommon)","Potion of Resistance (uncommon)","Potion of Water Breathing (uncommon)","Spell Scroll, 2nd (uncommon)","Elixir of Health (rare)","Potion of Heroism (uncommon)","Cap of Water Breathing (uncommon)","Driftglobe (uncommon)","Medallion of Thoughts (uncommon)","Necklace of Adaptation (uncommon)","Rope of Climbing (uncommon)","Wand of Magic Missiles (uncommon)","Wand of Secrets (uncommon)","Weapon +1 (uncommon)","Potion of Superior Healing (rare)","Spell Scroll, 3rd (uncommon)","Cloak of Elvenkind (uncommon)","Gloves of Missile Snaring (uncommon)","Helm of Comprehending Languages (uncommon)","Keoghtom's Ointment (uncommon)","Periapt of Wound Closure (uncommon)","Ring of Mind Shielding (uncommon)","Slippers of Spider Climbing (uncommon)","Sentinel Shield (uncommon)","Spell Scroll, 4th (rare)","Adamantine Armor (uncommon)","Potion of Invulnerability (rare)","Potion of Supreme Healing (very rare)","Folding Boat (rare)","Spell Scroll, 5th (rare)","Rope of Entanglement (rare)","Armor +1 (rare)","Boots of Speed (rare)","Bracers of Defense (rare)","Cloak of Displacement (rare)","Gem of Seeing (rare)","Periapt of Proof against Poison (rare)","Portable Hole (rare)","Ring of Evasion (rare)","Ring of Free Action (rare)","Shield +1 (rare)","Sun Blade (rare)","Potion of Invisibility (very rare)","Mantle of Spell Resistance (rare)","Ring of Spell Storing (rare)","Spell Scroll, 6th (very rare)","Spell Scroll, 7th (very rare)","Spell Scroll, 8th (very rare)"],"add":{}},"Freetown":{"allow":["Spell Scroll, cantrip (common)","Potion of Climbing (common)","Potion of Healing (common)","Cloak of Billowing (common)","Potion of Greater Healing (uncommon)","Spell Scroll, 1st (common)","Potion of Growth (uncommon)","Potion of Resistance (uncommon)","Potion of Water Breathing (uncommon)","Spell Scroll, 2nd (uncommon)","Elixir of Health (rare)","Potion of Heroism (uncommon)","Alchemy Jug (uncommon)","Boots of Striding and Springing (uncommon)","Cap of Water Breathing (uncommon)","Driftglobe (uncommon)","Lantern of Revealing (uncommon)","Medallion of Thoughts (uncommon)","Necklace of Adaptation (uncommon)","Rope of Climbing (uncommon)","Wand of Magic Missiles (uncommon)","Wand of Secrets (uncommon)","Weapon +1 (uncommon)","Potion of Superior Healing (rare)","Spell Scroll, 3rd (uncommon)","Brooch of Shielding (uncommon)","Helm of Comprehending Languages (uncommon)","Immovable Rod (uncommon)","Keoghtom's Ointment (uncommon)","Moon Sickle +1 (uncommon)","Ring of Mind Shielding (uncommon)","Slippers of Spider Climbing (uncommon)","Broom of Flying (uncommon)","Dust of Disappearance (uncommon)","Javelin of Lightning (uncommon)","Mizzium Apparatus (uncommon)","Sentinel Shield (uncommon)","Spell Scroll, 4th (rare)","Stone of Good Luck (uncommon)","Wand of Web (uncommon)","Mithral Armor (uncommon)","Potion of Invulnerability (rare)","Potion of Supreme Healing (very rare)","Gauntlets of Ogre Power (uncommon)","Folding Boat (rare)","Spell Scroll, 5th (rare)","Spell-Refueling Ring (rare)","Rope of Entanglement (rare)","Armor +1 (rare)","Boots of Speed (rare)","Bracers of Defense (rare)","Cloak of Displacement (rare)","Cube of Force (rare)","Figurine of Wondrous Power, Bronze Griffon (rare)","Flame Tongue (rare)","Gem of Seeing (rare)","Periapt of Proof against Poison (rare)","Portable Hole (rare)","Ring of Evasion (rare)","Ring of Free Action (rare)","Ring of Protection (rare)","Shield +1 (rare)","Sun Blade (rare)","Weapon +2 (rare)","Potion of Invisibility (very rare)","Mantle of Spell Resistance (rare)","Ring of Spell Storing (rare)","Spell Scroll, 6th (very rare)","Spell Scroll, 7th (very rare)","Spell Scroll, 8th (very rare)"],"add":{"Flores' Runepowder":["Potion of Climbing (common)","Potion of Greater Healing (uncommon)","Potion of Resistance (uncommon)","Potion of Water Breathing (uncommon)","Potion of Superior Healing (rare)","Keoghtom's Ointment (uncommon)","Potion of Supreme Healing (very rare)","Potion of Invisibility (very rare)"],"Jethro's Wonders":["Necklace of Adaptation (uncommon)","Brooch of Shielding (uncommon)","Bracers of Defense (rare)","Cube of Force (rare)"],"Chaff's Shipwrights":["Rope of Climbing (uncommon)","Rope of Entanglement (rare)"],"Hart & Hammer":["Weapon +1 (uncommon)","Javelin of Lightning (uncommon)","Sentinel Shield (uncommon)","Mithral Armor (uncommon)","Gauntlets of Ogre Power (uncommon)","Armor +1 (rare)","Flame Tongue (rare)","Shield +1 (rare)","Sun Blade (rare)","Weapon +2 (rare)"],"Wax & Vellum":["Spell Scroll, cantrip (common)","Spell Scroll, 1st (common)","Spell Scroll, 2nd (uncommon)","Wand of Secrets (uncommon)","Spell Scroll, 3rd (uncommon)","Spell Scroll, 4th (rare)","Spell Scroll, 5th (rare)","Spell Scroll, 6th (very rare)","Spell Scroll, 7th (very rare)","Spell Scroll, 8th (very rare)","Moon Sickle +1 (uncommon)","Spell-Refueling Ring (rare)","Medallion of Thoughts (uncommon)","Helm of Comprehending Languages (uncommon)","Mizzium Apparatus (uncommon)"]}}};
 const K2='amoxPlayerMarket1'; // kept so existing saved DM prices still load
 let CITY=CITIES[0]; // the city whose shops and prices are showing
-const DIST=()=>[...new Set(CITY.shops.map(s=>s[1]))]; // districts in this city
-let S={city:0,tab:'s',shop:0,dist:'all',cat:'all',q:'',magicOnly:false,dm:{ev:[],brew:{},mk:{},cu:[],inf:0}};
+const DIST=()=>[...new Set(CITY.shops.map((s,i)=>[s,i]).filter(x=>visible(stock(x[1])).length).map(x=>x[0][1]))]; // districts with magic stock
+let S={city:0,tab:'s',shop:0,dist:'all',cat:'all',q:'',dm:{ev:[],brew:{},mk:{},cu:[],inf:0}};
 try{Object.assign(S,JSON.parse(localStorage.getItem(K2)||'{}'))}catch(e){}
-if(!CITIES[S.city])S.city=0;CITY=CITIES[S.city];if(S.shop>=CITY.shops.length)S.shop=0;
+if(S.cityName){const ci=CITIES.findIndex(c=>c.name===S.cityName);if(ci>=0)S.city=ci}else if(S.city===1)S.city=0;else if(S.city===2)S.city=1;else if(S.city===3)S.city=2;if(!CITIES[S.city])S.city=0;CITY=CITIES[S.city];if(S.shop>=CITY.shops.length)S.shop=0;
 if(S.tab!='s'&&S.tab!='f')S.tab='s'; // older saves may point at the removed ledger tab
-S.magicOnly=!!S.magicOnly;
-const save=()=>{try{localStorage.setItem(K2,JSON.stringify({city:S.city,tab:S.tab,shop:S.shop,dist:S.dist,magicOnly:S.magicOnly,dm:S.dm}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K2,JSON.stringify({city:S.city,cityName:CITY.name,tab:S.tab,shop:S.shop,dist:S.dist,dm:S.dm}))}catch(e){}};
 try{const qp=new URLSearchParams(location.search).get('city');if(qp){const ci=CITIES.findIndex(c=>c.name.toLowerCase()===qp.toLowerCase());if(ci>=0&&ci!==S.city){S.city=ci;S.shop=0;S.dist='all';S.cat='all';S.q='';CITY=CITIES[ci];save();}}}catch(e){}
 if(S.buy!==undefined||S.pl!==undefined){delete S.buy;delete S.pl;save();} // drop purchases from older saves
-const ITEMS=()=>B.concat(S.dm.cu||[]),rx=r=>new RegExp(r,'i');
+const isMagicItem=i=>i[1]=='magic'||(i[1]=='potion'&&/^(Potion|Elixir) /i.test(i[0]));
+const ITEMS=()=>B.concat(S.dm.cu||[]).filter(isMagicItem),rx=r=>new RegExp(r,'i');
 const evf=(t,c)=>(S.dm.ev||[]).reduce((m,e)=>e.on&&e.t.includes(t.name)&&e.c.includes(c)?m*(1+e.p/100):m,1);
 // One base price everywhere. A city's econ value in its header above is
 // the only location price adjustment: 1 = same, 1.2 = +20%, 0.9 = -10%.
@@ -158,37 +216,39 @@ function stock(si){const sh=CITY.shops[si],k=(S.dm.mk||{})[sh[0]]||0,I=ITEMS(),s
 const gd=I.filter(i=>sh[3].includes(i[1])&&(!sh[4]||rx(sh[4]).test(i[0]))).map(i=>({n:i[0],c:i[1],p:sp(i),src:i[4]}));
 const mg=sh[5]?I.filter(i=>i[1]=='magic'&&rx(sh[5]).test(i[0])).map(i=>({n:i[0],c:'magic',p:sp(i),src:i[4],mg:1})):[];
 const br=((S.dm.brew||{})[sh[0]]||[]).map(b=>({n:b.n,c:'special',p:b.p,note:b.d,brew:1}));
-return gd.concat(mg,br)}
+let rows=gd.concat(mg,br);const audit=CITY_STOCK[CITY.name];
+if(audit){const allow=new Set(audit.allow);rows=rows.filter(r=>r.brew||allow.has(r.n));
+const add=(audit.add||{})[sh[0]]||[];for(const n of add){const it=I.find(i=>i[0]==n);if(it&&!rows.some(r=>r.n==n))rows.push({n:it[0],c:it[1],p:sp(it),src:it[4],mg:it[1]=='magic'?1:undefined})}}
+return rows}
 const ALL=()=>CITY.shops.flatMap((s,si)=>stock(si).map(it=>({...it,si})));
-const isMagic=it=>it.c=='magic'||(it.c=='potion'&&/^(Potion|Elixir) /i.test(it.n));
-const visible=rows=>S.magicOnly?rows.filter(isMagic):rows;
+const isMagic=it=>it.c=='magic'||it.c=='special'||(it.c=='potion'&&/^(Potion|Elixir) /i.test(it.n));
+const visible=rows=>rows.filter(isMagic);
 function row(it,showShop){
 return `<tr><td>${esc(it.n)}${it.mg?` <span class=muted>(${it.src})</span>`:''}${it.brew?' <span class=tag>special</span>':''}${it.note?`<br><span class=muted>${esc(it.note)}</span>`:''}${showShop?`<br><a href=# data-a=open data-v=${it.si} class=muted>${esc(CITY.shops[it.si][0])}, ${esc(CITY.shops[it.si][1])}</a>`:''}
 <td class=n><b>${it.p}</b> gp</tr>`}
 const table=(rows,shop)=>rows.length?`<table><tr><th>Item<th class=n>Price</tr>${rows.map(r=>row(r,shop)).join('')}</table>`:'<p class=muted>Nothing matches.</p>';
 const catBar=(cats)=>`<div class=bar>${['all',...cats].map(c=>`<button data-a=cat data-v=${c} class="${S.cat==c?'on':''}">${c}</button>`).join(' ')}</div>`;
-function rShops(){const stocks=CITY.shops.map((s,i)=>visible(stock(i)));let list=CITY.shops.map((s,i)=>[s,i]).filter(x=>(S.dist=='all'||x[0][1]==S.dist)&&(!S.magicOnly||stocks[x[1]].length));
+function rShops(){const stocks=CITY.shops.map((s,i)=>visible(stock(i)));if(S.dist!='all'&&!DIST().includes(S.dist))S.dist='all';let list=CITY.shops.map((s,i)=>[s,i]).filter(x=>(S.dist=='all'||x[0][1]==S.dist)&&stocks[x[1]].length);
 if(list.length&&!list.some(x=>x[1]==S.shop))S.shop=list[0][1];
 const sh=CITY.shops[S.shop],st=stocks[S.shop],cats=[...new Set(st.map(i=>i.c))],q=S.q.toLowerCase(),rows=st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop}));
 $('main').innerHTML=`<section id=dir><div class=card><b>City</b><div class=bar>${CITIES.map((c,i)=>`<button data-a=city data-v=${i} class="${S.city==i?'on':''}">${esc(c.name)}</button>`).join(' ')}</div></div>
 <div class=card><b>District</b><div class=bar>${['all',...DIST()].map(d=>`<button data-a=dist data-v="${esc(d)}" class="${S.dist==d?'on':''}">${d=='all'?'All':esc(d)}</button>`).join(' ')}</div></div>
-${list.map(([s,i])=>`<div class="card shop ${i==S.shop?'sel':''}" data-a=open data-v=${i}><b>${esc(s[0])}</b><br><span class=muted>${esc(s[1])}. ${esc(s[2])}</span><br>${s[3].map(c=>`<span class=tag>${c}</span>`).join(' ')}${s[5]?' <span class=tag>magic</span>':''}</div>`).join('')}</section>
+${list.map(([s,i])=>`<div class="card shop ${i==S.shop?'sel':''}" data-a=open data-v=${i}><b>${esc(s[0])}</b><br><span class=muted>${esc(s[1])}. ${esc(s[2])}</span></div>`).join('')}</section>
 <section id=pane><div class=card><h2>${esc(sh[0])}</h2><span class=muted>${esc(sh[1])}, ${esc(CITY.name)}. ${esc(sh[2])}</span>
 ${catBar(cats)}<input id=q placeholder="Search this shop" value="${esc(S.q)}"></div><div class=card id=tb>${table(rows,0)}</div></section>`}
 function rFind(){const q=S.q.toLowerCase(),all=visible(ALL()),cats=[...new Set(all.map(i=>i.c))];let r=all.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).sort((a,b)=>a.n.localeCompare(b.n)||a.p-b.p);
 const lim=200,more=r.length>lim;r=r.slice(0,lim);
-$('main').innerHTML=`<section id=pane class=wide><div class=card><h2>Find an item</h2><span class=muted>Searches every shop in ${CITY.name}. Same item at several shops? Compare prices here.</span>${catBar(cats)}<input id=q placeholder="e.g. rope, healing, longsword" value="${esc(S.q)}" autofocus></div><div class=card id=tb>${table(r,1)}${more?'<p class=muted>Showing first 200. Narrow your search.</p>':''}</div></section>`}
-function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));const mt=$('magicOnly');mt.classList.toggle('on',S.magicOnly);mt.setAttribute('aria-checked',S.magicOnly);
+$('main').innerHTML=`<section id=pane class=wide><div class=card><h2>Find an item</h2><span class=muted>Searches every shop in ${CITY.name}. Same item at several shops? Compare prices here.</span>${catBar(cats)}<input id=q placeholder="e.g. healing, cloak, ring" value="${esc(S.q)}" autofocus></div><div class=card id=tb>${table(r,1)}${more?'<p class=muted>Showing first 200. Narrow your search.</p>':''}</div></section>`}
+function render(){document.querySelectorAll('#tabs button').forEach(b=>b.classList.toggle('on',b.dataset.t==S.tab));
 const y=scrollY,f=document.activeElement&&document.activeElement.id=='q',pos=f?$('q').selectionStart:0;({s:rShops,f:rFind})[S.tab]();scrollTo(0,y);if(f&&$('q')){$('q').focus();$('q').setSelectionRange(pos,pos)}}
 function fillTb(){if(S.tab=='s'){const st=visible(stock(S.shop)),q=S.q.toLowerCase();$('tb').innerHTML=table(st.filter(i=>(S.cat=='all'||i.c==S.cat)&&(!q||i.n.toLowerCase().includes(q))).map(i=>({...i,si:S.shop})),0)}else render()}
 $('main').onclick=e=>{const d=e.target.closest('[data-a]');if(!d)return;const a=d.dataset.a,v=d.dataset.v;if(d.tagName=='A')e.preventDefault();
 if(a=='open'){S.shop=+v;S.tab='s';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='city'){S.city=+v;CITY=CITIES[S.city];S.shop=0;S.dist='all';S.cat='all';S.q='';save();render();scrollTo(0,0)}else if(a=='dist'){S.dist=v;save();render()}else if(a=='cat'){S.cat=v;render()}};
 $('main').oninput=e=>{if(e.target.id=='q'){S.q=e.target.value;S.tab=='s'?fillTb():render()}};
 $('tabs').onclick=e=>{const t=e.target.dataset.t;if(t){S.tab=t;S.cat='all';S.q='';save();render()}};
-const toggleMagic=()=>{S.magicOnly=!S.magicOnly;S.cat='all';save();render()};$('magicToggleWrap').onclick=toggleMagic;$('magicOnly').onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();toggleMagic()}};
 $('bx').onclick=()=>{$('io').value=JSON.stringify({dm:S.dm})};
 $('bi').onclick=()=>{try{const d=JSON.parse($('io').value);
 if(d.dm)S.dm=d.dm;else if(d.ev||d.mk||d.brew||d.inf!=null||d.cu){S.dm={ev:d.ev||[],brew:d.brew||{},mk:d.mk||{},cu:d.cu||[],inf:d.inf||0}}else throw 0;
 save();render();$('io').value='Loaded DM prices.'}catch(e){$('io').value='Invalid data'}};
 render();
-</script></body></html>
+</script><script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script></body></html>

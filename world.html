@@ -62,8 +62,97 @@ button.active{background:var(--accent);color:var(--panel);border-color:var(--acc
 #topbar .brand{font-weight:700;color:var(--accent);font-size:16px}
 #topbar .brand.on{color:var(--panel)}
 
+
+/* Mobile and tablet touch pass */
+@media(max-width:900px){
+ #topbar{-webkit-overflow-scrolling:touch;scrollbar-width:none}
+ #topbar::-webkit-scrollbar{display:none}
+ #topbar a{min-height:40px;display:inline-flex;align-items:center;padding:8px 11px}
+ button,input,select,textarea{font-size:16px}
+}
+
+@media(max-width:900px){
+ #tools{left:8px;right:8px;top:calc(50px + env(safe-area-inset-top,0px));flex-wrap:wrap;max-width:calc(100% - 16px)}
+ #tools button,#tools a{min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:8px 11px}
+ #searchWrap{flex:1 1 160px;min-width:140px}
+ #q{width:100%!important;min-height:44px;font-size:16px!important}
+ #sugg{max-height:min(240px,45dvh)}
+ #rp{left:8px;right:8px;width:auto;top:calc(154px + env(safe-area-inset-top,0px));max-height:calc(100dvh - 176px);overflow:auto}
+ #rp button,#rp input{min-height:44px}
+ #cards{left:8px;right:8px;top:auto;bottom:calc(8px + env(safe-area-inset-bottom,0px));width:auto;max-height:45dvh;z-index:15}
+ .card{padding:14px 16px}
+ .card p{font-size:16px;line-height:1.55}
+ .card .x{width:44px;height:44px;right:4px;top:4px;padding:0}
+ .citylink{min-height:44px;display:inline-flex;align-items:center;padding:8px 14px}
+ #layers{left:8px;bottom:calc(8px + env(safe-area-inset-bottom,0px));max-width:calc(100% - 16px);padding:8px 12px}
+ .lrow{min-height:40px;padding:4px 0}
+ .pin::before{content:"";position:absolute;inset:-13px;border-radius:50%}
+ #hint{display:none}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #cards{left:auto;width:min(380px,52vw);max-height:calc(100dvh - 70px)}
+ #rp{right:auto;width:min(340px,52vw)}
+}
+
+/* Phone navigation menu */
+#menuBtn{display:none}
+@media(max-width:700px){
+ #topbar{flex-wrap:wrap;overflow:visible;height:auto;min-height:calc(52px + env(safe-area-inset-top,0px));padding-bottom:6px}
+ #menuBtn{display:inline-flex;align-items:center;justify-content:center;margin-left:auto;min-width:64px;min-height:40px;padding:8px 12px;font:inherit;font-size:15px;color:inherit;background:transparent;border:1px solid currentColor;border-radius:6px;cursor:pointer}
+ #topbar a:not(.brand){display:none}
+ #topbar.open a:not(.brand){display:inline-flex;flex:1 1 42%;justify-content:center;margin-top:4px}
+}
+
+@media(max-width:700px){
+ #view{top:calc(52px + env(safe-area-inset-top,0px))}
+ #tools{top:calc(60px + env(safe-area-inset-top,0px))}
+ #rp{top:calc(164px + env(safe-area-inset-top,0px))}
+}
+
+/* Scrollable location cards */
+#cards{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;scrollbar-width:thin;scrollbar-color:var(--accent) transparent;padding-right:2px}
+#cards:has(.card){pointer-events:auto}
+#cards::-webkit-scrollbar{width:6px}
+#cards::-webkit-scrollbar-thumb{background:var(--accent);border-radius:999px}
+.card{flex:0 0 auto}
+@media(max-width:900px){
+ #cards{max-height:min(58dvh,560px);scroll-padding-bottom:12px}
+ .card{padding-bottom:18px}
+}
+@media(max-width:900px) and (orientation:landscape){
+ #cards{max-height:calc(100dvh - 70px)}
+}
+
+/* Collapsible map controls */
+#controlsBtn{display:none}
+#mapControls{display:contents}
+@media(max-width:900px){
+ #topbar.open .brand{margin-right:auto}
+ #topbar.open #menuBtn{order:2}
+ #topbar.open a:not(.brand){order:3}
+ #controlsBtn{display:inline-flex;align-items:center;gap:8px;position:absolute;left:8px;top:calc(60px + env(safe-area-inset-top,0px));z-index:18;min-height:44px;padding:8px 13px;background:var(--panel);color:var(--ink);border:1px solid var(--rule);border-radius:8px;box-shadow:0 3px 14px rgba(0,0,0,.45);font:inherit;font-size:15px;cursor:pointer}
+ #mapControls{display:none;position:absolute;left:8px;top:calc(112px + env(safe-area-inset-top,0px));z-index:17;width:min(380px,calc(100% - 16px));max-height:calc(100dvh - 124px);overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-y;flex-direction:column;gap:8px;padding-right:2px}
+ body.controls-open #mapControls{display:flex}
+ #mapControls #tools,#mapControls #layers{position:static;left:auto;right:auto;top:auto;bottom:auto;width:auto;max-width:none}
+ #mapControls #layers{padding:10px 14px}
+ #rp{top:calc(112px + env(safe-area-inset-top,0px))}
+}
+
+/* Full-screen phone menu */
+@media(max-width:700px){
+ #topbar.open{position:fixed;inset:calc(8px + env(safe-area-inset-top,0px)) 8px calc(8px + env(safe-area-inset-bottom,0px));z-index:40;align-content:flex-start;gap:8px;margin:0;padding:14px;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;border:1px solid var(--rule,var(--bd));border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.65)}
+ #topbar.open .brand{min-height:48px;font-size:20px}
+ #topbar.open #menuBtn{min-height:48px;min-width:76px}
+ #topbar.open a:not(.brand){flex:1 1 100%;min-height:58px;margin-top:0;padding:12px 16px;justify-content:flex-start;font-size:19px;border:1px solid var(--rule,var(--bd));border-radius:8px;background:rgba(255,255,255,.025)}
+}
+
+@media(max-width:700px){#topbar.open a.on:not(.brand){background:var(--accent,var(--ac));color:var(--panel);border-color:var(--accent,var(--ac))}}
+
+@media(max-width:700px){
+ #topbar.open a.on:not(.brand),#topbar.open a:not(.brand):active,#topbar.open a:not(.brand):focus-visible{background:#ff9040;color:#211a16;border-color:#ff9040}
+}
 </style></head><body>
-<nav id="topbar"><a class="brand" href="index.html">Mirandel</a><a class="on" href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
+<nav id="topbar"><a class="brand" href="index.html">Mirandel</a><button id="menuBtn" type="button" aria-expanded="false" aria-controls="topbar">Menu</button><a class="on" href="world.html">World Map</a><a href="markets.html">Markets</a><a href="npcs.html">NPCs</a><a href="pantheon.html">Pantheon</a><a href="recaps.html">Recaps</a><a href="notes-from-midius.html">Notes from Midius</a><a href="dm-rulings.html">DM Rulings</a></nav>
 <div id="view"><div id="world"><img id="map" alt="Map of Mirandel" src="assets/mirandel_blank.jpg"><img class="layer" id="layer-roads" alt="" src="assets/world-roads.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('roads')"><img class="layer" id="layer-settlements" alt="" src="assets/world-settlements.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('settlements')"><img class="layer" id="layer-labels" alt="" src="assets/world-labels.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('labels')"><img class="layer" id="layer-scales" alt="" src="assets/world-scales.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none;display:none" onerror="layerMissing('scales')"><img class="layer" id="layer-frame" alt="" src="assets/frame.png" style="position:absolute;left:0;top:0;width:4096px;height:3072px;pointer-events:none" onerror="this.style.display='none'"><svg id="route"><polyline id="line" fill="none" stroke="var(--route)" stroke-width="3.5" stroke-dasharray="9 6" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></svg></div></div>
 <div id="tools" class="ui"><button id="bPlot">Plot route</button><button id="bIn">+</button><button id="bOut">−</button><button id="bFit">Reset view</button><span id="searchWrap" style="position:relative;display:inline-flex"><input id="q" type="text" placeholder="Search towns…" autocomplete="off" style="font:inherit;font-size:14px;color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:5px 10px;width:170px"><div id="sugg" style="position:absolute;top:calc(100% + 4px);left:0;min-width:100%;background:var(--panel);border:1px solid var(--rule);border-radius:6px;display:none;max-height:240px;overflow:auto;z-index:20;text-align:left"></div></span></div><div id="layers" class="ui"><h3>Map layers</h3><div class="lrow"><span>Pins</span><div class="sw on" id="sw-pins"></div></div><div class="lrow"><span>Settlements and Landmarks</span><div class="sw on" id="sw-settlements"></div></div><div class="lrow"><span>Labels</span><div class="sw on" id="sw-labels"></div></div><div class="lrow"><span>Roads</span><div class="sw on" id="sw-roads"></div></div><div class="lrow"><span>Scales</span><div class="sw on" id="sw-scales"></div></div></div>
 <div id="rp" class="ui"><h3>Travel route</h3><p id="rhelp">Click the map (or a location) to add points. Esc clears the route.</p><div id="rres"></div><div class="row"><button id="bUndo">Undo point</button><button id="bClear">Clear (Esc)</button></div><div class="row" style="margin-top:8px"><label for="mw" style="font-size:13px">Map width ≈</label><input id="mw" type="number" min="1" step="50"><span style="font-size:13px">miles</span></div></div>
@@ -131,7 +220,7 @@ var PLACES=[
 ["Ghilt",1970,318,"Town","Ghilt is a small port on the east coast of the northern island, south of Veron. It is known for its goldsmiths and the gilt work that gives the town its name, which is traded across the Azure Ocean. Like the other Free Cities, it answers to no king or republic."],
 ["Kedar",713,1197,"Town","Kedar is a port town on the coast at the western edge of the Wastes, where the road east into the desert begins. Caravans gather here before crossing to Xanthas, and the town’s wells and warehouses are stocked for the crossing. It is the last reliable water on the western side of the Wastes."]
 ];
-var LINKS={"Amox":[["City of Amox map →","amox.html"],["Amox Markets →","markets.html?city=Amox"]],"Everlight":[["City of Everlight map →","everlight.html"]],"Plinth":[["City of Plinth map →","plinth.html"],["Plinth shops →","markets.html?city=Plinth"]]};   // place name → [[button text, page], …]; pages are relative to this file
+var LINKS={"Amox":[["City of Amox map →","amox.html"],["Amox Markets →","markets.html?city=Amox"]],"Everlight":[["City of Everlight map →","everlight.html"]],"Plinth":[["City of Plinth map →","plinth.html"],["Plinth shops →","markets.html?city=Plinth"]],"Freetown":[["City of Freetown map →","freetown.html"],["Freetown shops →","markets.html?city=Freetown"]]};   // place name → [[button text, page], …]; pages are relative to this file
 var REGION_URL="regional.html";   // page opened by clicking the outlined region
 var REGION={x0:970,y0:410,x1:1867,y1:1110};           // bounds of the regional map on this map (2212×1659 grid)
 var REGION2_URL="regional-freetown.html";   // page opened by clicking the Freetown region
@@ -276,4 +365,4 @@ bindSwitch("pins",function(on){setPins(on);});
 
 try{var qp=new URLSearchParams(location.search).get("place");if(qp){goPlace(qp);}}catch(e){}
 </script>
-</body></html>
+<script>(function(){var b=document.getElementById('menuBtn'),n=document.getElementById('topbar');if(b&&n)b.addEventListener('click',function(){var o=n.classList.toggle('open');b.setAttribute('aria-expanded',o?'true':'false')})})();</script><script>(function(){var tools=document.getElementById('tools'),layers=document.getElementById('layers');if(!tools||document.getElementById('controlsBtn'))return;var wrap=document.createElement('div');wrap.id='mapControls';tools.parentNode.insertBefore(wrap,tools);wrap.appendChild(tools);if(layers)wrap.appendChild(layers);var b=document.createElement('button');b.id='controlsBtn';b.type='button';b.textContent='\u2630 Map controls';b.setAttribute('aria-expanded','false');b.setAttribute('aria-controls','mapControls');wrap.parentNode.insertBefore(b,wrap);function setOpen(o){document.body.classList.toggle('controls-open',o);b.setAttribute('aria-expanded',o?'true':'false')}b.addEventListener('click',function(){setOpen(!document.body.classList.contains('controls-open'))});var plot=document.getElementById('bPlot');if(plot)plot.addEventListener('click',function(){setOpen(false)});var sugg=document.getElementById('sugg');if(sugg)sugg.addEventListener('click',function(){setOpen(false)})})();</script></body></html>
